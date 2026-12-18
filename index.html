@@ -1,194 +1,639 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Name – Portfolio</title>
-<meta name="description" content="Portfolio of Your Name, software developer.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0f1020;--tile:#1a1b33;--ink:#f3f2ff;--muted:#a3a2c4;--violet:#8b7cff;--peach:#ffb48a;--mint:#7df0c4;--dark:#0f1020;--r:28px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,"Noto Sans Myanmar",system-ui,sans-serif}
-h1,h2,h3{font-family:Unbounded,"Noto Sans Myanmar",sans-serif;font-weight:700;margin:0;line-height:1.15}
-a{color:inherit}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-.page{max-width:1160px;margin:0 auto;padding:96px 20px 60px}
-/* floating nav */
-.pill{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:.2rem;padding:.35rem;background:rgba(26,27,51,.85);backdrop-filter:blur(12px);border:1px solid #2c2d4d;border-radius:99px;max-width:calc(100% - 24px);overflow-x:auto}
-.pill a{text-decoration:none;padding:.45rem 1rem;border-radius:99px;font-size:.92rem;font-weight:500;color:var(--muted);white-space:nowrap}
-.pill a:hover{color:var(--ink)}
-.pill a.on{background:var(--ink);color:var(--dark)}
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.tile{background:var(--tile);border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
-.tile.name{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:380px}
-.tile.name h1{font-size:clamp(2rem,5.2vw,4.2rem)}
-.tile.name p{color:var(--muted);max-width:52ch;margin:1.2rem 0 0}
-.tile.photo{grid-row:span 2;padding:0;display:grid;place-items:center;background:linear-gradient(160deg,var(--violet),#4b3fd1);font:700 5rem Unbounded,sans-serif;color:#fff}
-.tile.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.tile.violet{background:var(--violet);color:var(--dark)}
-.tile.mint{background:var(--mint);color:var(--dark)}
-.tile.peach{background:var(--peach);color:var(--dark)}
-.big{font:700 3.4rem/1 Unbounded,sans-serif}
-.small{font-size:.95rem;opacity:.8;margin-top:.5rem}
-.links{display:flex;flex-direction:column;gap:.3rem;font-weight:700}
-.links a{text-decoration:none}
-.links a:hover{text-decoration:underline}
-.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}
-.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);text-decoration:none;font:700 1rem Manrope,sans-serif;cursor:pointer}
-.btn.fill{background:var(--mint);border-color:var(--mint);color:var(--dark)}
-.btn:hover{transform:translateY(-2px)}
-/* sections */
-section{margin-top:110px}
-h2{font-size:clamp(1.6rem,3.4vw,2.6rem);margin-bottom:1.6rem}
-.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{display:block;text-decoration:none;background:var(--tile);border-radius:var(--r);padding:14px 14px 24px}
-.card .shot{aspect-ratio:16/10;border-radius:18px;overflow:hidden;display:grid;place-items:center;font:700 3rem Unbounded,sans-serif;color:var(--dark)}
-.card:nth-child(3n+1) .shot{background:var(--peach)}
-.card:nth-child(3n+2) .shot{background:var(--mint)}
-.card:nth-child(3n) .shot{background:var(--violet)}
-.card .shot img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.card:hover .shot img{transform:scale(1.05)}
-.card h3{font-size:1.2rem;margin:1.1rem 10px .4rem}
-.card p{margin:0 10px;color:var(--muted)}
-.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.job{background:var(--tile);border-radius:var(--r);padding:26px}
-.job small{color:var(--peach);font-weight:700}
-.job h3{font-size:1.05rem;margin:.6rem 0 .4rem}
-.job a{color:var(--muted)}
-.skillgroup{background:var(--tile);border-radius:var(--r);padding:28px;margin-bottom:14px}
-.skillgroup h3{font-size:1rem;color:var(--muted);margin-bottom:1rem}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
-.chips li{padding:.5rem 1.1rem;border-radius:99px;background:var(--bg);border:1px solid #2f3057;font-weight:500}
-.quotes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
-.quote{flex:0 0 min(380px,85%);scroll-snap-align:start;background:var(--tile);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;margin:0}
-.quote p{margin:0}
-.quote footer{color:var(--muted);font-size:.92rem}
-.quote footer b{display:block;color:var(--ink)}
-.contact{background:var(--violet);color:var(--dark);border-radius:36px;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem}
-.contact h2{font-size:clamp(1.8rem,4.4vw,3.4rem);margin:0 0 1rem}
-.contact a.mail{font-weight:700;font-size:1.1rem;word-break:break-all}
-form{display:grid;gap:.8rem}
-label{display:grid;gap:.25rem;font-weight:700;font-size:.92rem}
-input,textarea{font:inherit;padding:.8rem 1rem;border:0;border-radius:14px;background:#fff;color:var(--dark)}
-.contact .btn{background:var(--dark);border-color:var(--dark);color:#fff}
-footer.site{margin-top:50px;color:var(--muted);font-size:.9rem;text-align:center}
-@media (max-width:900px){
- .bento{grid-template-columns:repeat(2,1fr)}
- .tile.name{grid-column:span 2;min-height:320px}
- .tile.photo{grid-row:auto;min-height:220px}
- .contact{grid-template-columns:1fr}
-}
-@media (max-width:560px){.projects{grid-template-columns:1fr}.big{font-size:2.4rem}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<nav class="pill" id="nav" aria-label="Sections"></nav>
-<div class="page">
- <section id="home" style="margin-top:0">
-  <div class="bento" id="bento"></div>
- </section>
- <section id="projects"><h2>Selected projects</h2><div class="projects" id="projlist"></div></section>
- <section id="career"><h2>Where I've worked</h2><div class="jobs" id="jobs"></div></section>
- <section id="skills"><h2>What I work with</h2><div id="skillbox"></div></section>
- <section id="words"><h2>Kind words</h2><div class="quotes" id="quotes"></div></section>
- <section id="contact">
-  <div class="contact">
-   <div><h2>Let's build something together.</h2><p id="contactText"></p></div>
-   <form id="form">
-    <label>Name<input name="name" required></label>
-    <label>Email<input type="email" name="email" required></label>
-    <label>Subject<input name="subject" required></label>
-    <label>Message<textarea name="message" rows="4" required></textarea></label>
-    <button class="btn" type="submit">Send message</button>
-   </form>
-  </div>
- </section>
- <footer class="site" id="copy"></footer>
-</div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Name – Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Your Name, software developer."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f1020;
+        --tile: #1a1b33;
+        --ink: #f3f2ff;
+        --muted: #a3a2c4;
+        --violet: #8b7cff;
+        --peach: #ffb48a;
+        --mint: #7df0c4;
+        --dark: #0f1020;
+        --r: 28px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 17px/1.6 Manrope,
+          "Noto Sans Myanmar",
+          system-ui,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Unbounded, "Noto Sans Myanmar", sans-serif;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid var(--mint);
+        outline-offset: 3px;
+      }
+      .page {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 96px 20px 60px;
+      }
+      /* floating nav test test*/
+      .pill {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        display: flex;
+        gap: 0.2rem;
+        padding: 0.35rem;
+        background: rgba(26, 27, 51, 0.85);
+        backdrop-filter: blur(12px);
+        border: 1px solid #2c2d4d;
+        border-radius: 99px;
+        max-width: calc(100% - 24px);
+        overflow-x: auto;
+      }
+      .pill a {
+        text-decoration: none;
+        padding: 0.45rem 1rem;
+        border-radius: 99px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .pill a:hover {
+        color: var(--ink);
+      }
+      .pill a.on {
+        background: var(--ink);
+        color: var(--dark);
+      }
+      /* bento */
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .tile {
+        background: var(--tile);
+        border-radius: var(--r);
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+      }
+      .tile.name {
+        grid-column: span 3;
+        grid-row: span 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 380px;
+      }
+      .tile.name h1 {
+        font-size: clamp(2rem, 5.2vw, 4.2rem);
+      }
+      .tile.name p {
+        color: var(--muted);
+        max-width: 52ch;
+        margin: 1.2rem 0 0;
+      }
+      .tile.photo {
+        grid-row: span 2;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(160deg, var(--violet), #4b3fd1);
+        font:
+          700 5rem Unbounded,
+          sans-serif;
+        color: #fff;
+      }
+      .tile.photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        inset: 0;
+      }
+      .tile.violet {
+        background: var(--violet);
+        color: var(--dark);
+      }
+      .tile.mint {
+        background: var(--mint);
+        color: var(--dark);
+      }
+      .tile.peach {
+        background: var(--peach);
+        color: var(--dark);
+      }
+      .big {
+        font:
+          700 3.4rem/1 Unbounded,
+          sans-serif;
+      }
+      .small {
+        font-size: 0.95rem;
+        opacity: 0.8;
+        margin-top: 0.5rem;
+      }
+      .links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        font-weight: 700;
+      }
+      .links a {
+        text-decoration: none;
+      }
+      .links a:hover {
+        text-decoration: underline;
+      }
+      .btns {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+        margin-top: 1.6rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 1.5rem;
+        border-radius: 99px;
+        border: 2px solid var(--ink);
+        background: none;
+        color: var(--ink);
+        text-decoration: none;
+        font:
+          700 1rem Manrope,
+          sans-serif;
+        cursor: pointer;
+      }
+      .btn.fill {
+        background: var(--mint);
+        border-color: var(--mint);
+        color: var(--dark);
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      /* sections */
+      section {
+        margin-top: 110px;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+        margin-bottom: 1.6rem;
+      }
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .card {
+        display: block;
+        text-decoration: none;
+        background: var(--tile);
+        border-radius: var(--r);
+        padding: 14px 14px 24px;
+      }
+      .card .shot {
+        aspect-ratio: 16/10;
+        border-radius: 18px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        font:
+          700 3rem Unbounded,
+          sans-serif;
+        color: var(--dark);
+      }
+      .card:nth-child(3n + 1) .shot {
+        background: var(--peach);
+      }
+      .card:nth-child(3n + 2) .shot {
+        background: var(--mint);
+      }
+      .card:nth-child(3n) .shot {
+        background: var(--violet);
+      }
+      .card .shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .card:hover .shot img {
+        transform: scale(1.05);
+      }
+      .card h3 {
+        font-size: 1.2rem;
+        margin: 1.1rem 10px 0.4rem;
+      }
+      .card p {
+        margin: 0 10px;
+        color: var(--muted);
+      }
+      .jobs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+      }
+      .job {
+        background: var(--tile);
+        border-radius: var(--r);
+        padding: 26px;
+      }
+      .job small {
+        color: var(--peach);
+        font-weight: 700;
+      }
+      .job h3 {
+        font-size: 1.05rem;
+        margin: 0.6rem 0 0.4rem;
+      }
+      .job a {
+        color: var(--muted);
+      }
+      .skillgroup {
+        background: var(--tile);
+        border-radius: var(--r);
+        padding: 28px;
+        margin-bottom: 14px;
+      }
+      .skillgroup h3 {
+        font-size: 1rem;
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .chips li {
+        padding: 0.5rem 1.1rem;
+        border-radius: 99px;
+        background: var(--bg);
+        border: 1px solid #2f3057;
+        font-weight: 500;
+      }
+      .quotes {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 14px;
+      }
+      .quote {
+        flex: 0 0 min(380px, 85%);
+        scroll-snap-align: start;
+        background: var(--tile);
+        border-radius: var(--r);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin: 0;
+      }
+      .quote p {
+        margin: 0;
+      }
+      .quote footer {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .quote footer b {
+        display: block;
+        color: var(--ink);
+      }
+      .contact {
+        background: var(--violet);
+        color: var(--dark);
+        border-radius: 36px;
+        padding: clamp(28px, 5vw, 60px);
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 2.5rem;
+      }
+      .contact h2 {
+        font-size: clamp(1.8rem, 4.4vw, 3.4rem);
+        margin: 0 0 1rem;
+      }
+      .contact a.mail {
+        font-weight: 700;
+        font-size: 1.1rem;
+        word-break: break-all;
+      }
+      form {
+        display: grid;
+        gap: 0.8rem;
+      }
+      label {
+        display: grid;
+        gap: 0.25rem;
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+      input,
+      textarea {
+        font: inherit;
+        padding: 0.8rem 1rem;
+        border: 0;
+        border-radius: 14px;
+        background: #fff;
+        color: var(--dark);
+      }
+      .contact .btn {
+        background: var(--dark);
+        border-color: var(--dark);
+        color: #fff;
+      }
+      footer.site {
+        margin-top: 50px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+      @media (max-width: 900px) {
+        .bento {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .tile.name {
+          grid-column: span 2;
+          min-height: 320px;
+        }
+        .tile.photo {
+          grid-row: auto;
+          min-height: 220px;
+        }
+        .contact {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .projects {
+          grid-template-columns: 1fr;
+        }
+        .big {
+          font-size: 2.4rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="pill" id="nav" aria-label="Sections"></nav>
+    <div class="page">
+      <section id="home" style="margin-top: 0">
+        <div class="bento" id="bento"></div>
+      </section>
+      <section id="projects">
+        <h2>Selected projects</h2>
+        <div class="projects" id="projlist"></div>
+      </section>
+      <section id="career">
+        <h2>Where I've worked</h2>
+        <div class="jobs" id="jobs"></div>
+      </section>
+      <section id="skills">
+        <h2>What I work with</h2>
+        <div id="skillbox"></div>
+      </section>
+      <section id="words">
+        <h2>Kind words</h2>
+        <div class="quotes" id="quotes"></div>
+      </section>
+      <section id="contact">
+        <div class="contact">
+          <div>
+            <h2>Let's build something together.</h2>
+            <p id="contactText"></p>
+          </div>
+          <form id="form">
+            <label>Name<input name="name" required /></label>
+            <label>Email<input type="email" name="email" required /></label>
+            <label>Subject<input name="subject" required /></label>
+            <label
+              >Message<textarea name="message" rows="4" required></textarea>
+            </label>
+            <button class="btn" type="submit">Send message</button>
+          </form>
+        </div>
+      </section>
+      <footer class="site" id="copy"></footer>
+    </div>
 
-<script>
-/* ===== ဒီအပိုင်းကိုပဲ ပြင်ပါ — သင့်အချက်အလက်များ ===== */
-const CONFIG = {
-  name: "Your Name",
-  role: "Software developer",
-  intro: "I build web apps from database to interface, and I like turning messy problems into simple tools.",
-  photo: "",                    // ဥပမာ "images/me.jpg" — မထည့်ရင် နာမည်ရဲ့ ပထမစာလုံးပြပါမယ်
-  years: "5",
-  location: "Yangon, Myanmar",
-  availability: "Open to new projects",
-  email: "you@example.com",
-  cvFile: "cv.pdf",
-  social: [
-    {label: "GitHub",   url: "https://github.com/yourname"},
-    {label: "LinkedIn", url: "https://www.linkedin.com/in/yourname"},
-    {label: "Facebook", url: "https://www.facebook.com/yourname"}
-  ],
-  projects: [
-    {title: "Project One",   desc: "E-commerce platform for small shops.",       url: "https://example.com", image: ""},
-    {title: "Project Two",   desc: "Content management system for chatbots.",    url: "https://example.com", image: ""},
-    {title: "Project Three", desc: "Stock and sales order management system.",   url: "https://example.com", image: ""},
-    {title: "Project Four",  desc: "Analytics dashboard for Facebook pages.",    url: "https://example.com", image: ""}
-  ],
-  jobs: [
-    {years: "2023 – Present", title: "Senior Full-Stack Developer", company: "Company A", url: "#"},
-    {years: "2020 – 2023",    title: "Software Developer",         company: "Company B", url: "#"},
-    {years: "2018 – 2020",    title: "Junior Developer",           company: "Company C", url: "#"}
-  ],
-  skills: [
-    {group: "Development", items: ["JavaScript", "React", "Vue", "Node.js", "PHP", "Laravel"]},
-    {group: "Data and tools", items: ["MySQL", "MongoDB", "Git", "Linux"]}
-  ],
-  testimonials: [
-    {text: "Skilled, independent and always ready to help teammates.", who: "Person Name", role: "Project Manager, Company A"},
-    {text: "Great attention to detail and strong problem-solving.",    who: "Person Name", role: "Tech Lead, Company B"},
-    {text: "Reliable. Delivers quality work on time.",                 who: "Person Name", role: "Developer, Company C"}
-  ]
-};
-/* ===== ဒီအောက်ကို မပြင်လည်းရပါတယ် ===== */
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const C = CONFIG;
-document.title = C.name + " – Portfolio";
-$("nav").innerHTML = [["home","Home"],["projects","Projects"],["career","Career"],["skills","Skills"],["words","Reviews"],["contact","Contact"]]
-  .map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
-$("bento").innerHTML = `
+    <script>
+      /* ===== ဒီအပိုင်းကိုပဲ ပြင်ပါ — သင့်အချက်အလက်များ ===== */
+      const CONFIG = {
+        name: "Your Name",
+        role: "Software developer",
+        intro:
+          "I build web apps from database to interface, and I like turning messy problems into simple tools.",
+        photo: "", // ဥပမာ "images/me.jpg" — မထည့်ရင် နာမည်ရဲ့ ပထမစာလုံးပြပါမယ်
+        years: "5",
+        location: "Yangon, Myanmar",
+        availability: "Open to new projects",
+        email: "you@example.com",
+        cvFile: "cv.pdf",
+        social: [
+          { label: "GitHub", url: "https://github.com/yourname" },
+          { label: "LinkedIn", url: "https://www.linkedin.com/in/yourname" },
+          { label: "Facebook", url: "https://www.facebook.com/yourname" },
+        ],
+        projects: [
+          {
+            title: "Project One",
+            desc: "E-commerce platform for small shops.",
+            url: "https://example.com",
+            image: "",
+          },
+          {
+            title: "Project Two",
+            desc: "Content management system for chatbots.",
+            url: "https://example.com",
+            image: "",
+          },
+          {
+            title: "Project Three",
+            desc: "Stock and sales order management system.",
+            url: "https://example.com",
+            image: "",
+          },
+          {
+            title: "Project Four",
+            desc: "Analytics dashboard for Facebook pages.",
+            url: "https://example.com",
+            image: "",
+          },
+        ],
+        jobs: [
+          {
+            years: "2023 – Present",
+            title: "Senior Full-Stack Developer",
+            company: "Company A",
+            url: "#",
+          },
+          {
+            years: "2020 – 2023",
+            title: "Software Developer",
+            company: "Company B",
+            url: "#",
+          },
+          {
+            years: "2018 – 2020",
+            title: "Junior Developer",
+            company: "Company C",
+            url: "#",
+          },
+        ],
+        skills: [
+          {
+            group: "Development",
+            items: ["JavaScript", "React", "Vue", "Node.js", "PHP", "Laravel"],
+          },
+          {
+            group: "Data and tools",
+            items: ["MySQL", "MongoDB", "Git", "Linux"],
+          },
+        ],
+        testimonials: [
+          {
+            text: "Skilled, independent and always ready to help teammates.",
+            who: "Person Name",
+            role: "Project Manager, Company A",
+          },
+          {
+            text: "Great attention to detail and strong problem-solving.",
+            who: "Person Name",
+            role: "Tech Lead, Company B",
+          },
+          {
+            text: "Reliable. Delivers quality work on time.",
+            who: "Person Name",
+            role: "Developer, Company C",
+          },
+        ],
+      };
+      /* ===== ဒီအောက်ကို မပြင်လည်းရပါတယ် ===== */
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const C = CONFIG;
+      document.title = C.name + " – Portfolio";
+      $("nav").innerHTML = [
+        ["home", "Home"],
+        ["projects", "Projects"],
+        ["career", "Career"],
+        ["skills", "Skills"],
+        ["words", "Reviews"],
+        ["contact", "Contact"],
+      ]
+        .map(([id, l]) => `<a href="#${id}">${l}</a>`)
+        .join("");
+      $("bento").innerHTML = `
  <div class="tile name"><div><h1>Hi, I'm ${esc(C.name)}.<br>${esc(C.role)}.</h1><p>${esc(C.intro)}</p></div>
   <div class="btns"><a class="btn fill" href="${esc(C.cvFile)}" download>Download CV</a><a class="btn" href="#contact">Contact me</a></div></div>
  <div class="tile photo">${C.photo ? `<img src="${esc(C.photo)}" alt="${esc(C.name)}">` : esc(C.name.charAt(0))}</div>
  <div class="tile violet"><div class="big">${esc(C.years)}+</div><div class="small">years in the IT industry</div></div>
  <div class="tile mint"><div class="big" style="font-size:1.5rem">${esc(C.availability)}</div><div class="small">${esc(C.location)}</div></div>
- <div class="tile peach links">${C.social.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("")}</div>
+ <div class="tile peach links">${C.social.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("")}</div>
  <div class="tile"><div class="small" style="margin:0">Email</div><a href="mailto:${esc(C.email)}" style="font-weight:700;word-break:break-all">${esc(C.email)}</a></div>`;
-$("projlist").innerHTML = C.projects.map(p => `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">
+      $("projlist").innerHTML = C.projects
+        .map(
+          (
+            p,
+          ) => `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">
   <div class="shot">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">` : esc(p.title.charAt(0))}</div>
-  <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></a>`).join("");
-$("jobs").innerHTML = C.jobs.map(j => `<div class="job"><small>${esc(j.years)}</small><h3>${esc(j.title)}</h3><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.company)}</a></div>`).join("");
-$("skillbox").innerHTML = C.skills.map(g => `<div class="skillgroup"><h3>${esc(g.group)}</h3><ul class="chips">${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
-$("quotes").innerHTML = C.testimonials.map(t => `<figure class="quote"><p>“${esc(t.text)}”</p><footer><b>${esc(t.who)}</b>${esc(t.role)}</footer></figure>`).join("");
-$("contactText").innerHTML = `Tell me about your idea, or write directly to <a class="mail" href="mailto:${esc(C.email)}">${esc(C.email)}</a>.`;
-$("copy").textContent = `© ${new Date().getFullYear()} ${C.name}`;
+  <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></a>`,
+        )
+        .join("");
+      $("jobs").innerHTML = C.jobs
+        .map(
+          (j) =>
+            `<div class="job"><small>${esc(j.years)}</small><h3>${esc(j.title)}</h3><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.company)}</a></div>`,
+        )
+        .join("");
+      $("skillbox").innerHTML = C.skills
+        .map(
+          (g) =>
+            `<div class="skillgroup"><h3>${esc(g.group)}</h3><ul class="chips">${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`,
+        )
+        .join("");
+      $("quotes").innerHTML = C.testimonials
+        .map(
+          (t) =>
+            `<figure class="quote"><p>“${esc(t.text)}”</p><footer><b>${esc(t.who)}</b>${esc(t.role)}</footer></figure>`,
+        )
+        .join("");
+      $("contactText").innerHTML =
+        `Tell me about your idea, or write directly to <a class="mail" href="mailto:${esc(C.email)}">${esc(C.email)}</a>.`;
+      $("copy").textContent = `© ${new Date().getFullYear()} ${C.name}`;
 
-/* Contact form: email app ဖွင့်ပေးပါမယ် (backend မလိုပါ) */
-$("form").addEventListener("submit", e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const body = `${f.get("message")}\n\nFrom: ${f.get("name")} <${f.get("email")}>`;
-  location.href = `mailto:${C.email}?subject=${encodeURIComponent(f.get("subject"))}&body=${encodeURIComponent(body)}`;
-});
+      /* Contact form: email app ဖွင့်ပေးပါမယ် (backend မလိုပါ) */
+      $("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const body = `${f.get("message")}\n\nFrom: ${f.get("name")} <${f.get("email")}>`;
+        location.href = `mailto:${C.email}?subject=${encodeURIComponent(f.get("subject"))}&body=${encodeURIComponent(body)}`;
+      });
 
-/* Nav highlight */
-const links = [...document.querySelectorAll("#nav a")];
-document.querySelectorAll(".page > section").forEach(s => {
-  new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + s.id));
-  }), {rootMargin: "-40% 0px -55% 0px"}).observe(s);
-});
-</script>
-</body>
+      /* Nav highlight */
+      const links = [...document.querySelectorAll("#nav a")];
+      document.querySelectorAll(".page > section").forEach((s) => {
+        new IntersectionObserver(
+          (es) =>
+            es.forEach((en) => {
+              if (en.isIntersecting)
+                links.forEach((a) =>
+                  a.classList.toggle("on", a.hash === "#" + s.id),
+                );
+            }),
+          { rootMargin: "-40% 0px -55% 0px" },
+        ).observe(s);
+      });
+    </script>
+  </body>
 </html>
